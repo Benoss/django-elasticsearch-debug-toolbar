@@ -56,11 +56,12 @@ def patched_perform_request(self, method, target, **kwargs):
     interception point, and body/response arrive as Python objects.
     """
     response = old_perform_request(self, method, target, **kwargs)
-    node = response.meta.node
+    node_config = response.meta.node
+    (node,) = [n for n in self.node_pool.all() if n.config == node_config]
     collector.collect(
         ElasticQueryInfo(
             method,
-            f"{node.scheme}://{node.host}:{node.port}{target}",
+            node.base_url + target,
             target,
             kwargs.get("body"),
             response.meta.status,
