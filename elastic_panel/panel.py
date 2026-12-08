@@ -60,7 +60,7 @@ def patched_perform_request(self, method, target, **kwargs):
     collector.collect(
         ElasticQueryInfo(
             method,
-            f"{node.scheme}://{node.host}:{node.port}{target}",
+            f"{node.scheme}://{node.host}:{node.port}{node.path_prefix}{target}",
             target,
             kwargs.get("body"),
             response.meta.status,
